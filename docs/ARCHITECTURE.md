@@ -106,6 +106,14 @@ Router
 Ask: "Give me the best available model for this task under this budget."
 Do not hard-code one provider into the core.
 
+## Training environment
+
+**Kaggle (free GPU notebooks)** — the planned environment for building
+the custom model, chosen Dec 10, 2026: the phone cannot train a model
+and the VM is too slow. Notebook built with 126 training pairs from
+collected personal data (921 files); nothing trained or uploaded yet.
+The brain is trained on Kaggle; this repo holds the project code.
+
 ## Memory
 
 Short-term session → working memory → semantic memory → long-term
