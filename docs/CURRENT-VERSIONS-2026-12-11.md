@@ -1,0 +1,80 @@
+# Current versions — verified Dec 11, 2026
+
+The Oct 9–10, 2026 briefings are old. This file is the current record.
+Checked Dec 11, 2026 via web search against release pages and docs.
+Re-check before depending on any version, price, or free-tier claim.
+
+## Hermes Agent — v1.0.2 (Dec 11, 2026)
+- v1.0.0 "The Olympus Release" Dec 8, 2026; v1.0.1 Dec 11; v1.0.2 Dec 11
+  (desktop builds v1.0.1 left out). v0.23.6 was Dec 1.
+- v1.0.0 rolls up v0.23.1–v0.23.6: ~22,110 commits and ~5,345 merged PRs
+  since v0.23.0. Positioned as "an agent you can leave running."
+- Caution: v1.0.0 was published with two CI test failures waived by the
+  maintainer (test-harness problems, per the notes). Do not treat 1.0 as
+  proven by its release tag alone — test the installed build yourself.
+- Since v0.23.0: no memory provider ships in core any more (ByteRover and
+  RetainDB moved to plugins); built-in `browser_*` tools ended;
+  `hermes mcp serve` became `hermes mcp-serve`; 27 slash commands retired
+  in favor of fewer commands with subcommands. Security fixes incl.
+  CVE-2026-130164 (High) in Bot Screen hosted in docker/ssh/plugin backends.
+- The Oct briefings' v0.21.3 / v0.21.6 notes are superseded. The Termux
+  warning still stands in principle: check what YOUR installed build
+  actually supports before assuming a release's features are present.
+
+## Agno — v3.3.2 (Dec 8, 2026)
+- v3.3.0 Dec 2, 2026 was a breaking minor: Company Products renamed to
+  Goals (`/company/products` -> `/company/goals`), explicit database +
+  filesystem migration required (`MigrationManager(db).up()` or the
+  AgentOS DB migration endpoint), authorization now counts token scopes
+  alongside stored roles by default.
+- v3.2.0 Nov 12: A2A v1.0, `/v1/message:*` and `/v1/tasks:*` routes removed.
+- Pattern: 21 stable releases in 90 days to Dec 2; minors 3.1.0, 3.2.0,
+  3.3.0 each shipped breaking changes marked on release day with no
+  advance notice. PIN THE VERSION. Read release notes before upgrading.
+  Usage telemetry is on by default with unhashed identifiers (per review).
+- Apache-2.0. Still borrow the authorization architecture; do not migrate
+  to Agno as a runtime on the basis of the old briefing.
+
+## llama.cpp — stable v1.1.1 (Dec 4, 2026); rolling b13171 (Dec 11)
+- v1.0.0 Nov 13, 2026 removed 35 deprecated functions; v1.1.0 Nov 26
+  deprecated the old `llama_batch` API for `llama_batch_ext`; v1.1.1 Dec 4
+  adds Qwen4-35B-A3B, Amazon-FMR/Ergo, Clef Omni, Apertus v1.5, MiniCPM5
+  MoE, ggml v1.2.0, background tasks for the built-in shell tool in
+  llama-server. The briefing's v0.6.0 (Oct 5) is superseded.
+- Two numbering schemes: `vX.Y.Z` tagged versions (no binaries) and
+  `bNNNN` rolling pre-release builds (binaries, incl. Android ARM64).
+
+## Gemini — current models (Dec 11, 2026)
+- Gemini 2.5 Pro and 2.5 Flash deprecated Dec 1, 2026; API requests to
+  them now route to Gemini 3.8 Flash / Gemini 3.5 Flash-Lite.
+- Gemini 4 family exists: Carbon, Argon, Hydrogen (GA Nov 12, 2026).
+  Free tier covers Hydrogen and the Flash / Flash-Lite models, NOT
+  Carbon, Argon, or 3.1 Pro Preview.
+- Gemini 3.8 Flash: $0.75 / $3.75 per million input/output tokens through
+  Dec 31, 2026, then $1.50 / $7.50 from Jan 1, 2027. Paid-tier prices;
+  free-tier eligibility is per project — some projects get
+  "free tier is not available for this project" (403) and must add billing.
+- The briefing's "Gemini 3.8 Flash" as the hard-work model still holds;
+  "Gemini 3.7 Flash" in the Day Two briefing is superseded by 3.8.
+  Verify the model and quota on the actual account before depending on it.
+- Privacy warning stands: free-tier data may be used to improve Google's
+  products. Do not route credentials or sensitive records to a free endpoint.
+
+## MCP — specification revision 2026-07-28 (current as of Dec 2026)
+- Stateless: no initialize handshake, no protocol sessions, no
+  `Mcp-Session-Id` header. Every request carries protocol version and
+  client capabilities in `_meta`; every server must implement
+  `server/discover`. Roots, sampling, logging, and Dynamic Client
+  Registration deprecated. Next revision planned Mar 30, 2027.
+- Servers should show each caller only the tools their permissions allow.
+  Remote servers: OAuth, narrow scopes, read/write/destructive separate.
+- The briefing's reference-server warning still stands; check which
+  revision your SDK speaks before following a tutorial.
+
+## What this changes for VektorMind
+- Use the versions above, not the briefing's Oct versions.
+- Pin Agno if ever used; pin llama.cpp to a tagged version or a known build.
+- Hermes 1.x is a new major — evaluate it as a reference, do not assume
+  the old Vektor/Hermes setup upgrades cleanly to it.
+- Model router defaults updated to gemini-3.8-flash (hard work) and
+  gemini-4-hydrogen as a free-tier candidate; local fallback stays llama.cpp.

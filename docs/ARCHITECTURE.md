@@ -2,6 +2,11 @@
 
 Source: Daily Agent-Builder Briefing, Oct 9, 2026 (Big Chat).
 
+> UPDATED Dec 11, 2026: the briefing's versions are old. Current verified
+> versions are in `docs/CURRENT-VERSIONS-2026-12-11.md` — Hermes 1.0.2,
+> Agno 3.3.2, llama.cpp v1.1.1, Gemini 3.8 Flash, MCP 2026-07-28.
+> Use those, not the Oct numbers below.
+
 ## Systems borrowed, not copied wholesale
 
 ### Hermes Agent v0.21.3 (MIT)
@@ -44,6 +49,11 @@ MCP is the tool bus, not a gimmick. Reference servers are NOT
 production-ready. Known warning: the reference memory server can silently
 lose writes when multiple processes share one memory file — test
 concurrent writes before trusting it.
+
+Current spec (Dec 11, 2026): revision 2026-07-28, stateless — no
+initialize handshake, no protocol sessions, every server must implement
+`server/discover`; roots, sampling, logging deprecated. Servers show each
+caller only the tools their permissions allow.
 
 VektorFlow MCP Gateway (planned):
 - github.read, github.write [approval]

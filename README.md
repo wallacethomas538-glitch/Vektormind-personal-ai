@@ -8,6 +8,12 @@ MCP gateway, model router, Supabase memory, and reviewed routines.
 
 Status: Phase 1 scaffold. Not a working system yet. No keys, no paid services.
 
+Current versions are in `docs/CURRENT-VERSIONS-2026-12-11.md` (verified
+Dec 11, 2026 — the Oct briefings are old): Hermes 1.0.2, Agno 3.3.2,
+llama.cpp v1.1.1, Gemini 3.8 Flash, MCP spec 2026-07-28.
+
+This is a NEW project. The existing Vektor is NOT altered by anything here.
+
 ## Architecture
 
 ```
