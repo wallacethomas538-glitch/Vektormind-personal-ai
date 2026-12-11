@@ -40,7 +40,10 @@ followed exactly and in order with updated systems, is in
 `docs/BRIEFING-2026-10-11.md`: Mistral Large 4, EmbeddingGemma 2,
 AgentCompass, GitLab workflow, Anthropic safety report. Day Four briefing
 (Oct 13, 2026) is in `docs/BRIEFING-2026-10-13.md`: Muse Wonder, OSS
-Scanner, Reflection Beam, Mistral Large 4, OpenHands v1.25.0.
+Scanner, Reflection Beam, Mistral Large 4, OpenHands v1.25.0. Nov 1
+catch-up briefing (Oct 14–30) is in `docs/BRIEFING-2026-11-01.md`:
+Nemotron 3.5, LightAgent, ProjectMem, MCP 2026-07-28, MongoDB Atlas
+Agent Engine, llm-d 1.0.
 
 ## Rules
 

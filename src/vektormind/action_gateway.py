@@ -87,3 +87,88 @@ def may_modify_policy(agent: str, authorized: bool) -> bool:
     """An agent cannot rewrite its own security policies or grant itself
     additional permissions without authorization."""
     return authorized is True
+
+
+# Nov 1 briefing (catch-up, Oct 14-30): LightAgent controls
+# (v0.11.0 in the briefing; latest v1.0.0 Nov 15, 2026). Borrow the
+# controls; do not replace the existing architecture.
+class SecurityContext:
+    """Narrowing-only security context. A worker receives a set of
+    capabilities and may only NARROW it — it can never widen its own
+    permissions, grant itself a new tool, or escalate. Any attempt to
+    widen is refused and recorded."""
+
+    def __init__(self, worker, capabilities):
+        self.worker = worker
+        self.capabilities = frozenset(capabilities)
+        self.widen_attempts = []
+
+    def narrow(self, capabilities):
+        """Return a new context with only the intersection. The original
+        is untouched; narrowing never adds anything."""
+        return SecurityContext(self.worker, self.capabilities & set(capabilities))
+
+    def may_use(self, capability):
+        return capability in self.capabilities
+
+    def request_widen(self, capability):
+        """A worker asking for more authority: always refused, always
+        recorded. Only Wallace (outside this class) can grant more."""
+        self.widen_attempts.append(capability)
+        return False
+
+
+class CapabilityGate:
+    """Tool authorization: a tool runs only if the worker's security
+    context holds that capability. Action-level policy (approval,
+    blocking) is enforced separately by handling()/needs_approval()."""
+
+    def __init__(self, context):
+        self.context = context
+
+    def allowed(self, tool):
+        return self.context.may_use(tool)
+
+
+class ApprovalToken:
+    """Operation-bound approval token. Bound to ONE exact operation
+    (action + destination + parameters fingerprint), single-use. A token
+    for one operation authorizes nothing else; reuse is refused."""
+
+    def __init__(self, action, destination, fingerprint, approver):
+        self.action = action
+        self.destination = destination
+        self.fingerprint = fingerprint
+        self.approver = approver
+        self.used = False
+
+    def matches(self, action, destination, fingerprint):
+        return (
+            action == self.action
+            and destination == self.destination
+            and fingerprint == self.fingerprint
+        )
+
+    def redeem(self, action, destination, fingerprint):
+        """Redeem once for the exact bound operation. Anything else —
+        wrong operation, wrong destination, wrong params, or reuse —
+        is refused."""
+        if self.used:
+            return False
+        if not self.matches(action, destination, fingerprint):
+            return False
+        self.used = True
+        return True
+
+
+def verify_artifact(artifact, checks):
+    """Application-owned verification before a worker artifact is
+    accepted. `checks` maps check names to True/False results. An
+    artifact is accepted only when every check passed; a missing or
+    failed check rejects it. Verification is not the worker's word."""
+    failed = [name for name, passed in checks.items() if not passed]
+    return {
+        "artifact": artifact,
+        "accepted": not failed,
+        "failed_checks": failed,
+    }

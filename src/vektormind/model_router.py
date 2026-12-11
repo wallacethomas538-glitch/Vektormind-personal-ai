@@ -15,7 +15,14 @@ PROVIDERS = ("gemini-3.8-flash", "gemini-4-hydrogen", "openai", "openrouter", "l
 # Day Four briefing (Oct 13, 2026): Reflection Beam joins the shortlist —
 # weights released Oct 16, 2026, Apache 2.0, 501B total / 23B active.
 # Same rule: evaluate first, on the same test set as Mistral.
-EVALUATION_SHORTLIST = ("mistral-large-4", "reflection-beam")
+# Nov 1 briefing (catch-up, Oct 14-30): NVIDIA Nemotron 3.5 joins —
+# Lightning (text/coding) and Super VL (multimodal). OpenMDW 1.1 license.
+EVALUATION_SHORTLIST = (
+    "mistral-large-4",
+    "reflection-beam",
+    "nemotron-3.5-lightning",
+    "nemotron-3.5-super",
+)
 
 
 # Day Four briefing (Oct 13, 2026): formalize the model-router interface.
@@ -107,6 +114,30 @@ MODEL_PROFILES = {
         "cost_per_million_output_usd": None,
         "cost_note": "Weights free under Apache 2.0 (Oct 16, 2026); you pay for your own GPUs. BF16 ~1 TB, NVFP4 ~280 GB — not a phone model.",
         "data_terms": "Self-hosted weights; data stays on your hardware when self-hosted.",
+        "status": "evaluation_only",
+        "fallback": None,
+    },
+    "nemotron-3.5-lightning": {
+        "provider": "nvidia",
+        "model_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "context_tokens": 1000000,
+        "tool_calling": True,
+        "cost_per_million_input_usd": None,
+        "cost_per_million_output_usd": None,
+        "cost_note": "Weights free under OpenMDW 1.1 (released Aug 11, 2026). BF16 ~66 GB, NVFP4 ~22 GB, single GPU. Free tier on OpenRouter.",
+        "data_terms": "Self-hosted weights; data stays on your hardware when self-hosted. OpenMDW 1.1 is NOT Apache/MIT — check terms before commercial distribution.",
+        "status": "evaluation_only",
+        "fallback": None,
+    },
+    "nemotron-3.5-super": {
+        "provider": "nvidia",
+        "model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-120B-A12B-BF16",
+        "context_tokens": 1000000,
+        "tool_calling": True,
+        "cost_per_million_input_usd": None,
+        "cost_per_million_output_usd": None,
+        "cost_note": "Weights free under OpenMDW 1.1 (released Oct 15, 2026). Multimodal (text/image/video). BF16 ~249 GB — 4x H100 or 2x GB200. Not a phone model.",
+        "data_terms": "Self-hosted weights; data stays on your hardware when self-hosted. OpenMDW 1.1 is NOT Apache/MIT — check terms before commercial distribution.",
         "status": "evaluation_only",
         "fallback": None,
     },

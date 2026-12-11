@@ -78,3 +78,22 @@ Implement approval gates, destination checks, dry runs, and audit logs.
    performance and realistic costs. See `src/vektormind/evaluation.py`
    (`compare_open_weight_models`): Beam vs Mistral Large 4 on the same
    test set; different task sets are reported NOT comparable, never ranked.
+
+## Nov 1 catch-up roadmap (Oct 14–30 developments, in briefing order)
+- Phase 1: Memory and evidence — evaluate ProjectMem in a disposable
+  repository; preserve the evidence ledger; add memory provenance and
+  project-level isolation; test retrieval of previous failures/decisions.
+  See `src/vektormind/memory.py` (project events, pre-action check).
+- Phase 2: Aegis enforcement — LightAgent's narrowing-only security
+  model; approval tokens bound to specific operations; verification
+  before worker artifacts are accepted; Wallace's final approval.
+  See `src/vektormind/action_gateway.py` (`SecurityContext`,
+  `CapabilityGate`, `ApprovalToken`, `verify_artifact`).
+- Phase 3: MCP integration — verify MCP compatibility; explicit
+  task-state persistence; traceable tool-call records; read-only tool
+  boundaries. See `src/vektormind/task_state.py`. Task state lives in
+  the application database, never in an MCP session.
+- Phase 4: Model customization — benchmark Nemotron Lightning; evaluate
+  Super VL for multimodal tasks; explore LoRA/SFT for specialized
+  Vektor tasks; measure latency, memory, cost first. Both models are
+  evaluation-only profiles in `src/vektormind/model_router.py`.

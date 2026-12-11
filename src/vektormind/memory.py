@@ -95,3 +95,62 @@ MEMORY_EXPERIMENTS = {
 def memory_experiments():
     """The three memory/focus experiments (Day Four roadmap step 1)."""
     return {name: dict(spec) for name, spec in MEMORY_EXPERIMENTS.items()}
+
+
+# Nov 1 briefing (catch-up, Oct 14-30): project memory, ProjectMem
+# pattern (v0.3.5 in the briefing; latest v0.3.7 Nov 28, 2026).
+# A coding agent needs more than conversation history: what was
+# attempted, what failed, what was confirmed, which decisions were made,
+# which project restrictions stay in place. This is the event model +
+# pre-action check as an interface — ProjectMem itself is NOT installed
+# here; it is evaluated in a disposable repo only, and `pjm init`
+# must never run against a live project without review.
+PROJECT_EVENT_TYPES = (
+    "problem",
+    "failed_attempt",
+    "successful_fix",
+    "decision",
+    "note",
+)
+
+
+def new_project_event(event_type, project, summary, file_path=None,
+                      recorded_by="vektormind"):
+    """Record one typed project-memory event. Every event carries
+    provenance (project, who recorded it) and stays scoped to its
+    project — memory from one project never leaks into another."""
+    if event_type not in PROJECT_EVENT_TYPES:
+        raise ValueError("unknown event type: %r" % (event_type,))
+    return {
+        "type": event_type,
+        "project": project,
+        "summary": summary,
+        "file_path": file_path,
+        "recorded_by": recorded_by,
+        "status": "recorded",
+    }
+
+
+def pre_action_check(events, file_path, action):
+    """Warn before a worker repeats a failed approach or edits a file
+    with known problems. Returns warnings; an empty list means no
+    recorded objection — which is NOT proof the action is safe."""
+    warnings = []
+    for event in events:
+        if event.get("file_path") != file_path:
+            continue
+        if event["type"] == "failed_attempt":
+            warnings.append(
+                "past failure on %s: %s — do not repeat this approach "
+                "without a new plan" % (file_path, event["summary"])
+            )
+        if event["type"] == "problem":
+            warnings.append(
+                "known problem on %s: %s" % (file_path, event["summary"])
+            )
+    return warnings
+
+
+def events_for_project(events, project):
+    """Project-level isolation: only this project's events are returned."""
+    return [e for e in events if e.get("project") == project]

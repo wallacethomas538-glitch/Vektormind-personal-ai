@@ -120,3 +120,28 @@ Re-check before depending on any version, price, or free-tier claim.
 - Mistral Large 4: unchanged from Day Three (weights Oct 29, GA Nov 5,
   $0.70/$2.10 per M). Still evaluation shortlist only; compare with
   Beam on the same test set.
+
+## Nov 1 catch-up updates — verified Dec 11, 2026 (covers Oct 14–30)
+- NVIDIA Nemotron 3.5: Lightning (30B total / 3B active) released
+  Aug 11, 2026 — NOT Oct 14–15 as the briefing dates it; Super VL
+  (120B / 12B, multimodal) Oct 15, 2026. OpenMDW 1.1 license
+  (commercial use allowed; NOT Apache/MIT). Lightning BF16 ~66 GB,
+  NVFP4 ~22 GB, single GPU; Super VL BF16 ~249 GB (4x H100 / 2x GB200).
+  Both evaluation shortlist only; neither is a phone model.
+- LightAgent: v0.11.0 Oct 1, 2026; latest v1.0.0 Nov 15, 2026
+  (reconnectable execution, shared Job/Subagent lifecycle,
+  transactional recovery, signed Providers). Apache 2.0. Borrow the
+  narrowing-only security context + approval tokens, not the runtime.
+- ProjectMem: v0.3.5 Oct 31, 2026; latest v0.3.7 Nov 28, 2026
+  (one-command client connect, import from agentmemory/mem0). MIT,
+  ~894 stars, no known CVEs Dec 11. Evaluate in a disposable repo
+  only; never run `pjm init` against a live project unreviewed.
+- MCP 2026-07-28: unchanged, still current; next revision planned
+  Mar 30, 2027. AWS Labs MCP Oct 30: MySQL read-only mode rejects
+  mutating keywords even whitespace-separated — boundary enforcement.
+- MongoDB Atlas Agent Engine: still PUBLIC PREVIEW Dec 11, no GA yet.
+  Proprietary, consumption-based, no permanent free tier. Benchmark
+  only — the Supabase architecture implements the same separation.
+- llm-d 1.0: Oct 20, 2026, Apache 2.0, CNCF, 500+ contributors.
+  Still 1.0 Dec 11. vLLM/SGLang first; llm-d only for concurrent
+  multi-user serving. Never on the phone.
