@@ -26,3 +26,40 @@ def handling(action: str) -> str:
 
 def needs_approval(action: str) -> bool:
     return handling(action) == "approval_required"
+
+
+def preview(action: str, target: str, data: str = "") -> dict:
+    """Show the exact operation, target, and material data before approval."""
+    return {
+        "action": action,
+        "target": target,
+        "data": data,
+        "handling": handling(action),
+        "approved": False,
+    }
+
+
+def check_destination(approved_recipient: str, actual_recipient: str) -> bool:
+    """Destination binding: an approved message cannot be redirected."""
+    return approved_recipient == actual_recipient
+
+
+class AuditLog:
+    """Durable audit record for every sensitive action (in-memory stub).
+
+    Records: proposed action, authorization decision, execution result,
+    and any error. Dry runs use mock services / isolated environments only.
+    """
+
+    def __init__(self):
+        self.entries = []
+
+    def record(self, action, decision, result=None, error=None):
+        entry = {
+            "action": action,
+            "decision": decision,
+            "result": result,
+            "error": error,
+        }
+        self.entries.append(entry)
+        return entry

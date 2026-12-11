@@ -34,9 +34,9 @@ VektorMind (brain)
 3. Memory as a first-class subsystem
 4. Local fallback: llama.cpp / GGUF
 
-See `docs/ARCHITECTURE.md` and `docs/PHASE1.md`. Day Two briefing
-(Oct 10, 2026) is in `docs/BRIEFING-2026-10-10.md`: Hermes 0.21.6,
-Agno opt-in MCP tools, free-tier changes, llama.cpp 0.6.0, Action Gateway.
+See `docs/ARCHITECTURE.md` and `docs/PHASE1.md`. The briefing roadmap,
+followed exactly and in order with updated systems, is in
+`docs/ROADMAP.md`.
 
 ## Rules
 
