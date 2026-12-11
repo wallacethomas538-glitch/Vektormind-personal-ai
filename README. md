@@ -1,0 +1,37 @@
+# VektorMind — Personal AI
+
+A second personal-AI project, separate from Vektor.
+
+VektorMind is the brain. This repo follows the Oct 9, 2026 Daily Agent-Builder
+Briefing from Big Chat: Hermes runtime concepts, Agno 3.1 authorization,
+MCP gateway, model router, Supabase memory, and reviewed routines.
+
+Status: Phase 1 scaffold. Not a working system yet. No keys, no paid services.
+
+## Architecture
+
+```
+VektorMind (brain)
+  -> Model Router (Gemini 3.8 Flash / OpenAI / OpenRouter / local llama.cpp)
+  -> Agent Router (Scout, Architect, Hermes concepts, Codex)
+  -> Authorization Layer (Agno-style: identity, role, tools, data, approval, audit)
+  -> MCP Gateway (github, shopify, supabase — writes need approval)
+  -> Memory (session -> working -> semantic -> long-term, Supabase / vector)
+  -> Scheduler + trusted routines (reviewed before reuse)
+```
+
+## Phases
+
+1. Stabilize foundation: VektorMind + Codex + VektorFlow + Supabase
+2. Control boundaries: Model Router + Agent Router + MCP Gateway
+3. Memory as a first-class subsystem
+4. Local fallback: llama.cpp / GGUF
+
+See `docs/ARCHITECTURE.md` and `docs/PHASE1.md`.
+
+## Rules
+
+- Free-tier only.
+- No agent gets every credential. Writes and deployments need approval.
+- Verify-first, test-first. Label claims VERIFIED / SUPPORTED / ASSUMED / UNKNOWN / FAILED.
+- No merge, deploy, release, or sale is authorized by this repo alone.
