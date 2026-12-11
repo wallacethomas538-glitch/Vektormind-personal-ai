@@ -8,7 +8,8 @@ Do not install five new frameworks at once.
 - [ ] VektorMind brain skeleton: router interfaces only, no provider hard-coded
 - [ ] Model Router interface: Gemini / OpenAI / OpenRouter / local stubs
 - [ ] Agent Registry skeleton: identity, role, allowed tools/data, approval, audit
-- [ ] MCP Gateway catalog (read-only first): github, shopify, supabase
+- [ ] Action Gateway skeleton: risk policy, approval required for state-changing actions
+- [ ] MCP Gateway catalog (read-only first): github, shopify, supabase — MCP tools opt-in only
 - [ ] Memory layers defined: session / working / semantic / long-term
 - [ ] Supabase connection defined (no service keys in repo)
 - [ ] One smoke test per interface: import + config validation only

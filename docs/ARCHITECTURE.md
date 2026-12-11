@@ -27,6 +27,18 @@ financial information.
 Agent Registry per agent: identity, role, allowed tools, allowed data,
 approval requirement, audit trail.
 
+Agno 3.1 breaking change (Oct 10 briefing): MCP default tools and
+lifecycle tools are opt-in — tools must be explicitly configured, never
+exposed by default.
+
+### Action Gateway
+Between every agent and every state-changing tool. Agent proposes →
+risk assessment → low-risk restricted action, or high-risk human approval
+→ execute permitted action → audit log. Controls: destination binding
+(an approved message cannot be redirected), preview before execution,
+dry-run testing with mocks / isolated environments only, full auditability.
+See `src/vektormind/action_gateway.py`.
+
 ### MCP ecosystem (Linux Foundation)
 MCP is the tool bus, not a gimmick. Reference servers are NOT
 production-ready. Known warning: the reference memory server can silently
@@ -48,11 +60,28 @@ Model-router candidate for hard planning, coding, and long context.
 1M-token context, up to 64K output, adjustable thinking. Free tier
 varies — do not assume every capability is free.
 
+Oct 10 briefing: consumer Gemini free is now limited to Flash-Lite;
+capable models are moving behind paid subscriptions. The developer API
+is separate — free tier continues for some models (briefing names
+Gemini 3.7 Flash). Verify the actual model and limits on the account
+before depending on them. Gemma 4 is the open-weight local option
+(Apache 2.0, E2B weights ~1 GB — not total RAM).
+
+Privacy: free-tier API data may be used to improve Google's products;
+paid-tier data is not. Do not route credentials, private files, or
+sensitive records to a free endpoint without checking its current terms.
+
 ### llama.cpp (MIT)
 Local fallback: basic classification, summarization, local retrieval,
 simple coding, memory extraction, routing, offline operation.
 High priority for the architecture, low priority to install on the
 current phone. Hardware determines what is practical.
+
+v0.6.0 stable (Oct 5, 2026): extended batching API, GLM-5.3-Flash,
+multi-token-prediction speculative decoding, Metal/Vulkan improvements,
+refreshed Web UI, Android ARM64 builds. Keep the local service private
+and authenticated; benchmark latency, peak memory, and accuracy before
+making it a default.
 
 ## Model Router
 

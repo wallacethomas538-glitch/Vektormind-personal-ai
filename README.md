@@ -15,6 +15,7 @@ VektorMind (brain)
   -> Model Router (Gemini 3.8 Flash / OpenAI / OpenRouter / local llama.cpp)
   -> Agent Router (Scout, Architect, Hermes concepts, Codex)
   -> Authorization Layer (Agno-style: identity, role, tools, data, approval, audit)
+  -> Action Gateway (risk check: low-risk restricted, high-risk needs approval)
   -> MCP Gateway (github, shopify, supabase — writes need approval)
   -> Memory (session -> working -> semantic -> long-term, Supabase / vector)
   -> Scheduler + trusted routines (reviewed before reuse)
@@ -27,7 +28,9 @@ VektorMind (brain)
 3. Memory as a first-class subsystem
 4. Local fallback: llama.cpp / GGUF
 
-See `docs/ARCHITECTURE.md` and `docs/PHASE1.md`.
+See `docs/ARCHITECTURE.md` and `docs/PHASE1.md`. Day Two briefing
+(Oct 10, 2026) is in `docs/BRIEFING-2026-10-10.md`: Hermes 0.21.6,
+Agno opt-in MCP tools, free-tier changes, llama.cpp 0.6.0, Action Gateway.
 
 ## Rules
 
