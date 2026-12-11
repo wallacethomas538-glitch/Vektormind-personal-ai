@@ -47,3 +47,71 @@ CAPABILITY_POLICY = {
 def capability_policy(capability: str) -> str:
     """Default policy for a capability. Unknown capabilities are denied."""
     return CAPABILITY_POLICY.get(capability, "denied")
+
+
+# Day Four briefing (Oct 13, 2026): agent profiles, borrowed from the
+# OpenHands pattern (v1.25.0 bulk LLM profiles; v1.19.0 MCP-scoped
+# profiles). Each profile defines the model + provider, permitted tools,
+# read/write permissions, required approval level, timeout + retry
+# policy, expected task type, and scoped MCP servers. A research agent
+# gets web-search + read-only repo access; a coding agent gets a
+# temporary working branch. Neither inherits production deployment
+# privileges. No profile may deploy — deploy stays approval_required
+# in CAPABILITY_POLICY and human-approved.
+AGENT_PROFILES = {
+    "scout": {
+        "model": "gemini-3.8-flash",
+        "provider": "google",
+        "permitted_tools": ["mcp.shopify.read", "mcp.github.read"],
+        "permissions": "read_only",
+        "approval_level": "none",
+        "timeout_seconds": 120,
+        "retry_policy": "retry_once_on_transient_error",
+        "expected_task_type": "research",
+        "scoped_mcp_servers": ("shopify", "github"),
+    },
+    "architect": {
+        "model": "gemini-3.8-flash",
+        "provider": "google",
+        "permitted_tools": ["mcp.github.read"],
+        "permissions": "read_only",
+        "approval_level": "none",
+        "timeout_seconds": 300,
+        "retry_policy": "retry_once_on_transient_error",
+        "expected_task_type": "code_inspection",
+        "scoped_mcp_servers": ("github",),
+    },
+    "hermes": {
+        "model": "gemini-3.8-flash",
+        "provider": "google",
+        "permitted_tools": ["mcp.github.read", "mcp.supabase.read"],
+        "permissions": "read_only",
+        "approval_level": "approval_required_for_writes",
+        "timeout_seconds": 600,
+        "retry_policy": "retry_once_on_transient_error",
+        "expected_task_type": "orchestration",
+        "scoped_mcp_servers": ("github", "supabase"),
+    },
+    "coder": {
+        "model": "gemini-3.8-flash",
+        "provider": "google",
+        "permitted_tools": ["mcp.github.read", "mcp.github.write_branch"],
+        "permissions": "write_to_temporary_branch_only",
+        "approval_level": "approval_required_for_merge",
+        "timeout_seconds": 900,
+        "retry_policy": "retry_once_on_transient_error",
+        "expected_task_type": "coding",
+        "scoped_mcp_servers": ("github",),
+    },
+}
+
+
+def agent_profile(agent: str) -> dict:
+    """Return the recorded profile for an agent. Unknown agents have none."""
+    profile = AGENT_PROFILES.get(agent)
+    return dict(profile) if profile is not None else {}
+
+
+def agent_may_deploy(agent: str) -> bool:
+    """No agent profile grants deployment. Deploy always needs a human."""
+    return False

@@ -59,3 +59,22 @@ Implement approval gates, destination checks, dry runs, and audit logs.
   dry-run testing with mock services / isolated environments only
   (never real public forms or production integrations), auditability
   (proposed action, authorization decision, execution result, error).
+
+## Day Four roadmap (Oct 13, 2026 briefing, in its order)
+1. Durable memory and retrieval requirements — a written contract for
+   what the assistant remembers and how it retrieves it.
+   See `src/vektormind/memory.py` (`MEMORY_CONTRACT`, `memory_experiments`).
+2. Security-review process — vulnerabilities verified before patches are
+   accepted. See `src/vektormind/security_review.py`. AI reports are
+   leads, never authorization; human verification is a required stage.
+   VektorMind does not qualify for Anthropic OSS Scanner enrollment.
+3. Formalize the model-router interface — models replaceable without
+   redesigning orchestration. See `src/vektormind/model_router.py`
+   (`MODEL_PROFILES`, `is_routable`). Paid candidates stay evaluation-only.
+4. Coding-agent isolation and MCP scoping — each agent gets only the
+   capabilities it needs. See `src/vektormind/agent_registry.py`
+   (`AGENT_PROFILES`). No profile grants deployment.
+5. Benchmark future open-weight models — choices from measured
+   performance and realistic costs. See `src/vektormind/evaluation.py`
+   (`compare_open_weight_models`): Beam vs Mistral Large 4 on the same
+   test set; different task sets are reported NOT comparable, never ranked.

@@ -38,7 +38,9 @@ See `docs/ARCHITECTURE.md` and `docs/PHASE1.md`. The briefing roadmap,
 followed exactly and in order with updated systems, is in
 `docs/ROADMAP.md`. Day Three briefing (Oct 11, 2026) is in
 `docs/BRIEFING-2026-10-11.md`: Mistral Large 4, EmbeddingGemma 2,
-AgentCompass, GitLab workflow, Anthropic safety report.
+AgentCompass, GitLab workflow, Anthropic safety report. Day Four briefing
+(Oct 13, 2026) is in `docs/BRIEFING-2026-10-13.md`: Muse Wonder, OSS
+Scanner, Reflection Beam, Mistral Large 4, OpenHands v1.25.0.
 
 ## Rules
 

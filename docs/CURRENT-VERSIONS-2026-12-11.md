@@ -96,3 +96,27 @@ Re-check before depending on any version, price, or free-tier claim.
   submissions, server-command exploits, restriction workarounds).
   Controls are in the Action Gateway: emergency stop + no self-granted
   permissions, per the five rules in docs/BRIEFING-2026-10-11.md.
+
+## Day Four updates — verified Dec 11, 2026
+- Meta Muse Wonder: released Oct 12, 2026, still in API preview
+  (muse-wonder-1.0), prices unchanged $4 / $0.20 cached / $20 per M,
+  1,048,576-token context. Wonder Full is Muse Code only ($50/$200
+  plans), no API. Limited free window on the Model API Dec 8–15, 2026
+  (150 req/min, 3M tokens/min) — expires Dec 15, do not depend on it.
+  PAID: evaluation candidate only, never an active router default.
+- Reflection Beam: weights RELEASED Oct 16, 2026 (Hugging Face,
+  reflection/Beam-1.0-501B-A23B), Apache 2.0, 501B total / 23B active,
+  1M context, BF16 ~1 TB / FP8 / NVFP4 ~280 GB. Safety Report +
+  Project Iris Nov 30. Evaluation shortlist only; not a phone model.
+- Anthropic OSS Scanner: announced Oct 8, 2026; free opt-in scans for
+  eligible projects, reports model-generated with NO human review.
+  Eligibility is OSS-Fuzz-style (established, critical-impact,
+  dependents). VektorMind does NOT qualify. Workflow still applies:
+  human verification is a required stage before any patch.
+- OpenHands: v1.25.0 (Oct 6) is 28 minor releases behind — latest
+  v1.53.0 Dec 11, 2026 (v1.48.0 Dec 2, v1.49.0 Dec 5, v1.50.0 Dec 7,
+  v1.51.0 Dec 8, v1.52.0 Dec 10). MIT. Borrow the agent-profile and
+  MCP-scoping patterns, not the runtime; do not chase the version.
+- Mistral Large 4: unchanged from Day Three (weights Oct 29, GA Nov 5,
+  $0.70/$2.10 per M). Still evaluation shortlist only; compare with
+  Beam on the same test set.
