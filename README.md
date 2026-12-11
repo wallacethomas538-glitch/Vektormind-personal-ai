@@ -36,7 +36,9 @@ VektorMind (brain)
 
 See `docs/ARCHITECTURE.md` and `docs/PHASE1.md`. The briefing roadmap,
 followed exactly and in order with updated systems, is in
-`docs/ROADMAP.md`.
+`docs/ROADMAP.md`. Day Three briefing (Oct 11, 2026) is in
+`docs/BRIEFING-2026-10-11.md`: Mistral Large 4, EmbeddingGemma 2,
+AgentCompass, GitLab workflow, Anthropic safety report.
 
 ## Rules
 

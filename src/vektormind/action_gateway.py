@@ -63,3 +63,27 @@ class AuditLog:
         }
         self.entries.append(entry)
         return entry
+
+
+class EmergencyStop:
+    """Day Three briefing, rule 5: the user can halt active tool execution
+    and prevent additional actions. Once stopped, nothing else runs until
+    the user explicitly clears it."""
+
+    def __init__(self):
+        self.stopped = False
+
+    def halt(self):
+        self.stopped = True
+
+    def clear(self):
+        self.stopped = False
+
+    def may_execute(self) -> bool:
+        return not self.stopped
+
+
+def may_modify_policy(agent: str, authorized: bool) -> bool:
+    """An agent cannot rewrite its own security policies or grant itself
+    additional permissions without authorization."""
+    return authorized is True

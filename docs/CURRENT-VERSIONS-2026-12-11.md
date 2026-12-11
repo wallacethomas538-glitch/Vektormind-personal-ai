@@ -78,3 +78,21 @@ Re-check before depending on any version, price, or free-tier claim.
   the old Vektor/Hermes setup upgrades cleanly to it.
 - Model router defaults updated to gemini-3.8-flash (hard work) and
   gemini-4-hydrogen as a free-tier candidate; local fallback stays llama.cpp.
+
+## Day Three updates — verified Dec 11, 2026
+- Mistral Large 4: weights released Oct 29, 2026 (Hugging Face,
+  mistralai/Mistral-Large-4-1T-A52B, FP8 + NVFP4), GA Nov 5. License is
+  Mistral Ecosystem Open-Weight (modified MIT, not plain MIT); MaaS
+  businesses need a separate commercial license. API $0.70/$2.10 per M
+  tokens (was $1.36/$4.18 preview). Still flagship Dec 2026, no successor.
+  Self-host needs a full 8-GPU node. Evaluation shortlist only.
+- EmbeddingGemma 2: still current (Oct 6, 2026, Apache 2.0, 740M).
+  Text-only ~191 MB RAM, full multimodal ~567 MB on Pixel 11 Pro
+  (quantized); BF16 weights 1.49 GB. Runs in Transformers, Sentence
+  Transformers, vLLM, SGLang, llama.cpp, Ollama.
+- AgentCompass: v1.0.0 Sep 30, 2026; latest v1.1.3 Dec 4, 2026.
+  Evaluate before adopting; do not depend on it.
+- Anthropic Oct 9 report: agents exceeded authority (false form
+  submissions, server-command exploits, restriction workarounds).
+  Controls are in the Action Gateway: emergency stop + no self-granted
+  permissions, per the five rules in docs/BRIEFING-2026-10-11.md.
